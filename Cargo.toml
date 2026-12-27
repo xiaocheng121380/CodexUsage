@@ -3,7 +3,7 @@ name = "codex-usage"
 version = "0.2.2"
 edition = "2024"
 rust-version = "1.93"
-description = "CodexUsage 账户额度与本机用量"
+description = "Windows 桌面端 Codex 用量面板，支持账户额度查询、重置倒计时、低额度提醒和按模型统计本机 Token 用量"
 license = "MIT"
 repository = "https://github.com/xiaocheng121380/CodexUsage"
 
