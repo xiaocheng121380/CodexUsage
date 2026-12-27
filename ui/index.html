@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-@CSS_HASH@'; script-src 'sha256-@JS_HASH@'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodexUsage</title>
+<style>@CSS@</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#435bee"/>
+        <path d="M9 24V19M16 24V13M23 24V8" fill="none" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>CodexUsage
+    </div>
+    <nav aria-label="主导航">
+      <button id="account" aria-current="page" data-icon="gauge">账户额度</button>
+      <button id="local" data-icon="bars">本机用量</button>
+    </nav>
+    <div class="tools">
+      <button id="themeToggle" data-icon="moon" title="切换主题" aria-label="切换主题"></button>
+      <button id="settings" data-icon="settings" title="设置" aria-label="设置"></button>
+    </div>
+    <div class="caption">
+      <button id="minimize" data-icon="minimize" title="最小化" aria-label="最小化"></button>
+      <button id="maximize" data-icon="maximize" title="最大化" aria-label="最大化"></button>
+      <button id="closeWindow" data-icon="close" title="关闭到托盘" aria-label="关闭到托盘"></button>
+    </div>
+  </div>
+</header>
+<div id="content">
+<main>
+  <div class="page-title">
+    <div class="title"><h1 id="heading">账户额度</h1><span id="status" role="status">正在连接…</span></div>
+    <div class="tools">
+      <button class="primary" data-icon="refresh" id="refresh">刷新</button>
+    </div>
+  </div>
+  <div id="notice" role="status" hidden></div>
+  <section id="quota" aria-label="额度窗口"></section>
+  <div id="filters" hidden>
+    <div class="group" aria-label="用量范围">
+      <button data-days="1">今天</button><button data-days="7" aria-pressed="true">近 7 天</button><button data-days="30">近 30 天</button>
+    </div>
+    <div class="picker" id="modelPicker"></div>
+  </div>
+  <section class="card report">
+    <div class="between">
+      <h2 id="period">近 30 天本机用量</h2>
+      <button class="link" id="details">查看明细 <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="metrics" id="metrics"></div>
+    <div class="plot">
+      <svg id="chart" role="img" aria-label="Token 用量趋势"></svg>
+      <div id="tooltip" role="tooltip" hidden></div>
+    </div>
+    <p id="quality" hidden></p>
+  </section>
+  <section id="records" class="card" hidden>
+    <h2>最近记录</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>时间</th><th>模型</th><th>输入</th><th>缓存输入</th><th>输出</th><th>总 Tokens</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p id="empty" hidden>所选范围暂无用量记录。</p>
+  </section>
+  <footer><span data-icon="info"></span><span id="note"></span></footer>
+</main>
+</div>
+<dialog id="preferences" aria-labelledby="settings-title">
+  <div class="between"><h2 id="settings-title">设置</h2><button id="close" aria-label="关闭设置" data-icon="close" autofocus></button></div>
+  <label><span>自动刷新<small>每 60 秒刷新，隐藏到托盘后继续</small></span><input type="checkbox" role="switch" id="auto"></label>
+  <div class="path"><div class="between"><b>Codex 数据目录</b><button id="folder" class="secondary">选择目录</button></div><code id="home"></code></div>
+  <div class="path"><div class="between"><b id="cliTitle">Codex CLI</b><button id="file" class="secondary">选择文件</button></div><code id="cli"></code></div>
+  <button id="reset" class="link">恢复自动检测路径</button>
+  <p id="preferencesError" role="alert" hidden></p>
+  <div class="about">
+    <div class="between"><b id="version"></b><button class="secondary" id="quit">退出程序</button></div>
+    <p id="closeHint"></p>
+    <p>只读查询额度和本机用量，请只选择可信的 codex.exe。本机统计不代表账户账单。</p>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module">@JS@</script>
+</body>
+</html>

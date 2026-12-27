@@ -1,0 +1,35 @@
+[package]
+name = "codex-usage"
+version = "0.2.2"
+edition = "2024"
+rust-version = "1.93"
+description = "CodexUsage 账户额度与本机用量"
+license = "MIT"
+repository = "https://github.com/xiaocheng121380/CodexUsage"
+
+[[bin]]
+name = "CodexUsage"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { version = "0.4", features = ["serde"] }
+memchr = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+tempfile = "3"
+tokio = { version = "1", features = ["rt-multi-thread", "sync", "process", "time", "macros", "io-util"] }
+walkdir = "2"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_JobObjects", "Win32_System_Threading"] }
+
+[build-dependencies]
+cc = "1"
+winres = "0.1"
+sha2 = "0.10"
+base64 = "0.22"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = "s"
+strip = true
+panic = "unwind"

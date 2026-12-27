@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.lib binary
+# Preserve the original SDK bytes for the checks in build-windows.ps1.
+/third_party/webview2/* -text linguist-vendored

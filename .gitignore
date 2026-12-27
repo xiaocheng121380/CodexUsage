@@ -1,0 +1,11 @@
+/target/
+/dist/
+/.local/
+/.playwright-cli/
+/output/playwright/
+.env
+.env.*
+*.jsonl
+auth.json
+*.pdb
+*.user
